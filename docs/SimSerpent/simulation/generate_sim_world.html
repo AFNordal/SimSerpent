@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>SimSerpent.simulation.generate_sim_world API documentation</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>SimSerpent.simulation.generate_sim_world</code></h1>
+</header>
+<section id="section-intro">
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-functions">Functions</h2>
+<dl>
+<dt id="SimSerpent.simulation.generate_sim_world.generate_mjcf"><code class="name flex">
+<span>def <span class="ident">generate_mjcf</span></span>(<span>snake_description: dict,<br>obstacles_description: dict,<br>simulator_config: dict,<br>save_path: pathlib.Path = None) ‑> str</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def generate_mjcf(
+    snake_description: dict,
+    obstacles_description: dict,
+    simulator_config: dict,
+    save_path: pathlib.Path = None,
+) -&gt; str:
+    &#34;&#34;&#34;
+    Generate MJCF XML string for the snake simulation world.
+
+    Args:
+        snake_description (dict): Description of the snake robot.
+        obstacles_description (dict): Description of obstacles in the world.
+        simulator_config (dict): Configuration for the simulator.
+        save_path (pathlib.Path, optional): Path to save the MJCF file.
+
+    Returns:
+        str: The MJCF XML string.
+    &#34;&#34;&#34;
+    
+    # Load relevant configuration parameters
+    # Simulator configuration
+    integrator_type = simulator_config.get(&#34;integrator_type&#34;, &#34;RK4&#34;)
+    timestep = simulator_config.get(&#34;timestep&#34;)
+    floor_friction = simulator_config.get(&#34;floor_friction&#34;)
+    if not hasattr(floor_friction, &#34;__iter__&#34;):
+        floor_friction = [floor_friction]
+
+    # Snake parameters
+    joint_range_deg = snake_description.get(&#34;joint_range_deg&#34;)
+    joint_range_deg = [-joint_range_deg, joint_range_deg]
+    joint_damping = snake_description.get(&#34;joint_damping&#34;)
+    joint_armature = snake_description.get(&#34;joint_armature&#34;)
+    link_radius_m = snake_description.get(&#34;link_radius_m&#34;)
+    link_length_m = snake_description.get(&#34;link_length_m&#34;)
+    snake_friction = snake_description.get(&#34;friction&#34;)
+    if not hasattr(snake_friction, &#34;__iter__&#34;):
+        snake_friction = [snake_friction]
+    link_mass_kg = snake_description.get(&#34;link_mass_kg&#34;)
+    n_links = snake_description.get(&#34;n_links&#34;)
+    max_torque_nm = snake_description.get(&#34;max_torque_nm&#34;)
+    max_torque_nm = [-max_torque_nm, max_torque_nm]
+    snake_solref = snake_description.get(&#34;solref&#34;, [0.02, 2.0])
+    snake_solimp = snake_description.get(&#34;solimp&#34;, [0.9, 0.98, 0.001, 0.5, 2.0])
+    snake_color = snake_description.get(&#34;color&#34;, [0, 0.2, 1, 1])
+    tounge_elem_length = link_radius_m / 2.5
+    tounge_radius = link_radius_m / 7
+    tounge_split_angle = pi / 6
+
+    # Obstacle parameters
+    default_obstacle_parameters = obstacles_description.get(&#34;default&#34;, {})
+    default_obstacle_friction = default_obstacle_parameters.get(&#34;friction&#34;)
+    if not hasattr(default_obstacle_friction, &#34;__iter__&#34;):
+        default_obstacle_friction = [default_obstacle_friction]
+    default_obstacle_solref = default_obstacle_parameters.get(&#34;solref&#34;, [0.02, 2.0])
+    default_obstacle_solimp = default_obstacle_parameters.get(
+        &#34;solimp&#34;, [0.9, 0.98, 0.001, 0.5, 2.0]
+    )
+    default_obstacle_mobility = default_obstacle_parameters.get(&#34;mobility&#34;)
+    default_obstacle_mass = default_obstacle_parameters.get(&#34;mass&#34;)
+    default_obstacle_radius = default_obstacle_parameters.get(&#34;radius&#34;)
+    default_obstacle_height = default_obstacle_parameters.get(&#34;height&#34;)
+    default_obstacle_type = default_obstacle_parameters.get(&#34;type&#34;)
+    default_obstacle_color = default_obstacle_parameters.get(&#34;color&#34;, [0, 0, 1, 1])
+
+    # Create root of MJCF file
+    mujoco = mjcf.RootElement(model=&#34;simulator_model&#34;)
+    option = mujoco.option
+    option.integrator = integrator_type
+    option.timestep = timestep
+    option.gravity = [0, 0, -9.80665]
+    option.flag.contact = &#34;enable&#34;
+
+    # Create default snake components
+    mujoco.default.add(&#34;default&#34;, dclass=&#34;snake&#34;)
+    # Joint
+    d_snake_joint = mujoco.default.default[&#34;snake&#34;].joint
+    d_snake_joint.type = &#34;hinge&#34;
+    d_snake_joint.axis = [0, 0, 1]
+    d_snake_joint.range = joint_range_deg
+    d_snake_joint.limited = True
+    d_snake_joint.damping = joint_damping
+    d_snake_joint.armature = joint_armature
+    # Geom
+    d_snake_geom = mujoco.default.default[&#34;snake&#34;].geom
+    d_snake_geom.type = &#34;capsule&#34;
+    d_snake_geom.size = [link_radius_m, link_length_m / 2.0]
+    d_snake_geom.rgba = snake_color
+    d_snake_geom.friction = snake_friction
+    d_snake_geom.condim = 1 if snake_friction == 0 else 3
+    d_snake_geom.mass = link_mass_kg
+    d_snake_geom.pos = [link_length_m / 2.0, 0, 0]
+    d_snake_geom.zaxis = [1, 0, 0]
+    d_snake_geom.solref = snake_solref
+    d_snake_geom.solimp = snake_solimp
+    # Actuator
+    d_snake_actuator = mujoco.default.default[&#34;snake&#34;].motor
+    d_snake_actuator.ctrlrange = max_torque_nm
+    d_snake_actuator.ctrllimited = True
+    d_snake_actuator.forcerange = max_torque_nm
+    d_snake_actuator.forcelimited = True
+    # Tounge geom
+    mujoco.default.add(&#34;default&#34;, dclass=&#34;tounge&#34;)
+    d_tounge_geom = mujoco.default.default[&#34;tounge&#34;].geom
+    d_tounge_geom.type = &#34;capsule&#34;
+    d_tounge_geom.size = [tounge_radius, tounge_elem_length / 2]
+    d_tounge_geom.rgba = [1, 0.3, 0.5, 1]
+    d_tounge_geom.mass = 0
+    d_tounge_geom.contype = 0
+    d_tounge_geom.conaffinity = 0
+
+    # Create default obstacle
+    mujoco.default.add(&#34;default&#34;, dclass=&#34;obstacle&#34;)
+    d_obstacle_geom = mujoco.default.default[&#34;obstacle&#34;].geom
+    d_obstacle_geom.zaxis = [0, 0, 1]
+    d_obstacle_geom.pos = [0, 0, 0]
+
+    worldbody = mujoco.worldbody
+    _add_graphics_assets(mujoco.asset, mujoco.worldbody)
+
+    _add_snake_bodies(
+        worldbody=worldbody,
+        n_links=n_links,
+        link_radius_m=link_radius_m,
+        link_length_m=link_length_m,
+        tounge_elem_length=tounge_elem_length,
+        tounge_split_angle=tounge_split_angle,
+    )
+
+    _add_snake_actuators(mujoco.actuator, n_links)
+
+    floor_size = max(10, link_length_m * n_links)
+    _add_floor(worldbody, floor_friction, floor_size)
+
+    # Add obstacles
+    for i, obstacle_description in enumerate(obstacles_description.get(&#34;obstacles&#34;)):
+        match obstacle_description.get(&#34;type&#34;, default_obstacle_type):
+            case &#34;cylinder&#34;:
+                name = obstacle_description.get(&#34;name&#34;, f&#34;obstacle_{i}&#34;)
+                position = obstacle_description.get(&#34;position&#34;)
+                height = obstacle_description.get(&#34;height&#34;, default_obstacle_height)
+                radius = obstacle_description.get(&#34;radius&#34;, default_obstacle_radius)
+                body = worldbody.add(&#34;body&#34;, pos=position + [height / 2.0], name=name)
+                body.add(
+                    &#34;geom&#34;,
+                    dclass=&#34;obstacle&#34;,
+                    name=f&#34;{name}_geom&#34;,
+                    type=&#34;cylinder&#34;,
+                    size=[radius, height / 2.0],
+                    rgba=obstacle_description.get(&#34;color&#34;, default_obstacle_color),
+                    solref=obstacle_description.get(&#34;solref&#34;, default_obstacle_solref),
+                    solimp=obstacle_description.get(&#34;solimp&#34;, default_obstacle_solimp),
+                    friction=obstacle_description.get(&#34;friction&#34;, default_obstacle_friction),
+                    mass=obstacle_description.get(&#34;mass&#34;, default_obstacle_mass),
+                )
+            # New obstacle geometries are implemented here
+            case _:
+                raise NotImplementedError(
+                    f&#34;Obstacle type &#39;{obstacle_description.get(&#39;type&#39;)}&#39; not implemented.&#34;
+                )
+        mobility = obstacle_description.get(&#34;mobility&#34;, default_obstacle_mobility)
+        match mobility:
+            case &#34;immobile&#34;:
+                pass
+            case &#34;simulated&#34;:
+                body.add(&#34;freejoint&#34;, name=f&#34;{name}_freejoint&#34;)
+            case &#34;forced&#34;:
+                body.mocap = True
+            case _:
+                raise ValueError(f&#34;&#39;{mobility}&#39; is not an allowed value for obstacle mobility.&#34;)
+
+    # Generate MJCF
+    model_xml = mujoco.to_xml_string()
+    if save_path is not None:
+        with open(save_path, &#34;w&#34;) as fh:
+            fh.write(model_xml)
+        print(f&#34;Saved MJCF model to &#39;{save_path}&#39;.&#34;)
+
+    # Return MJCF as XML string
+    return model_xml</code></pre>
+</details>
+<div class="desc"><p>Generate MJCF XML string for the snake simulation world.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>snake_description</code></strong> :&ensp;<code>dict</code></dt>
+<dd>Description of the snake robot.</dd>
+<dt><strong><code>obstacles_description</code></strong> :&ensp;<code>dict</code></dt>
+<dd>Description of obstacles in the world.</dd>
+<dt><strong><code>simulator_config</code></strong> :&ensp;<code>dict</code></dt>
+<dd>Configuration for the simulator.</dd>
+<dt><strong><code>save_path</code></strong> :&ensp;<code>pathlib.Path</code>, optional</dt>
+<dd>Path to save the MJCF file.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>str</code></dt>
+<dd>The MJCF XML string.</dd>
+</dl></div>
+</dd>
+</dl>
+</section>
+<section>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="SimSerpent.simulation" href="index.html">SimSerpent.simulation</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-functions">Functions</a></h3>
+<ul class="">
+<li><code><a title="SimSerpent.simulation.generate_sim_world.generate_mjcf" href="#SimSerpent.simulation.generate_sim_world.generate_mjcf">generate_mjcf</a></code></li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>

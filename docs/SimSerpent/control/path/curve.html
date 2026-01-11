@@ -1,0 +1,1460 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
+<meta name="generator" content="pdoc3 0.11.6">
+<title>SimSerpent.control.path.curve API documentation</title>
+<meta name="description" content="">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/sanitize.min.css" integrity="sha512-y1dtMcuvtTMJc1yPgEqF0ZjQbhnc/bFhyvIyVNb9Zk5mIGtqVaAB1Ttl28su8AvFMOY0EwRbAe+HCLqj6W7/KA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/10up-sanitize.css/13.0.0/typography.min.css" integrity="sha512-Y1DYSb995BAfxobCkKepB1BqJJTPrOp3zPL74AWFugHHmmdcvO+C48WLrUOlhGMc0QG7AE3f7gmvvcrmX2fDoA==" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/default.min.css" crossorigin>
+<style>:root{--highlight-color:#fe9}.flex{display:flex !important}body{line-height:1.5em}#content{padding:20px}#sidebar{padding:1.5em;overflow:hidden}#sidebar > *:last-child{margin-bottom:2cm}.http-server-breadcrumbs{font-size:130%;margin:0 0 15px 0}#footer{font-size:.75em;padding:5px 30px;border-top:1px solid #ddd;text-align:right}#footer p{margin:0 0 0 1em;display:inline-block}#footer p:last-child{margin-right:30px}h1,h2,h3,h4,h5{font-weight:300}h1{font-size:2.5em;line-height:1.1em}h2{font-size:1.75em;margin:2em 0 .50em 0}h3{font-size:1.4em;margin:1.6em 0 .7em 0}h4{margin:0;font-size:105%}h1:target,h2:target,h3:target,h4:target,h5:target,h6:target{background:var(--highlight-color);padding:.2em 0}a{color:#058;text-decoration:none;transition:color .2s ease-in-out}a:visited{color:#503}a:hover{color:#b62}.title code{font-weight:bold}h2[id^="header-"]{margin-top:2em}.ident{color:#900;font-weight:bold}pre code{font-size:.8em;line-height:1.4em;padding:1em;display:block}code{background:#f3f3f3;font-family:"DejaVu Sans Mono",monospace;padding:1px 4px;overflow-wrap:break-word}h1 code{background:transparent}pre{border-top:1px solid #ccc;border-bottom:1px solid #ccc;margin:1em 0}#http-server-module-list{display:flex;flex-flow:column}#http-server-module-list div{display:flex}#http-server-module-list dt{min-width:10%}#http-server-module-list p{margin-top:0}.toc ul,#index{list-style-type:none;margin:0;padding:0}#index code{background:transparent}#index h3{border-bottom:1px solid #ddd}#index ul{padding:0}#index h4{margin-top:.6em;font-weight:bold}@media (min-width:200ex){#index .two-column{column-count:2}}@media (min-width:300ex){#index .two-column{column-count:3}}dl{margin-bottom:2em}dl dl:last-child{margin-bottom:4em}dd{margin:0 0 1em 3em}#header-classes + dl > dd{margin-bottom:3em}dd dd{margin-left:2em}dd p{margin:10px 0}.name{background:#eee;font-size:.85em;padding:5px 10px;display:inline-block;min-width:40%}.name:hover{background:#e0e0e0}dt:target .name{background:var(--highlight-color)}.name > span:first-child{white-space:nowrap}.name.class > span:nth-child(2){margin-left:.4em}.inherited{color:#999;border-left:5px solid #eee;padding-left:1em}.inheritance em{font-style:normal;font-weight:bold}.desc h2{font-weight:400;font-size:1.25em}.desc h3{font-size:1em}.desc dt code{background:inherit}.source > summary,.git-link-div{color:#666;text-align:right;font-weight:400;font-size:.8em;text-transform:uppercase}.source summary > *{white-space:nowrap;cursor:pointer}.git-link{color:inherit;margin-left:1em}.source pre{max-height:500px;overflow:auto;margin:0}.source pre code{font-size:12px;overflow:visible;min-width:max-content}.hlist{list-style:none}.hlist li{display:inline}.hlist li:after{content:',\2002'}.hlist li:last-child:after{content:none}.hlist .hlist{display:inline;padding-left:1em}img{max-width:100%}td{padding:0 .5em}.admonition{padding:.1em 1em;margin:1em 0}.admonition-title{font-weight:bold}.admonition.note,.admonition.info,.admonition.important{background:#aef}.admonition.todo,.admonition.versionadded,.admonition.tip,.admonition.hint{background:#dfd}.admonition.warning,.admonition.versionchanged,.admonition.deprecated{background:#fd4}.admonition.error,.admonition.danger,.admonition.caution{background:lightpink}</style>
+<style media="screen and (min-width: 700px)">@media screen and (min-width:700px){#sidebar{width:30%;height:100vh;overflow:auto;position:sticky;top:0}#content{width:70%;max-width:100ch;padding:3em 4em;border-left:1px solid #ddd}pre code{font-size:1em}.name{font-size:1em}main{display:flex;flex-direction:row-reverse;justify-content:flex-end}.toc ul ul,#index ul ul{padding-left:1em}.toc > ul > li{margin-top:.5em}}</style>
+<style media="print">@media print{#sidebar h1{page-break-before:always}.source{display:none}}@media print{*{background:transparent !important;color:#000 !important;box-shadow:none !important;text-shadow:none !important}a[href]:after{content:" (" attr(href) ")";font-size:90%}a[href][title]:after{content:none}abbr[title]:after{content:" (" attr(title) ")"}.ir a:after,a[href^="javascript:"]:after,a[href^="#"]:after{content:""}pre,blockquote{border:1px solid #999;page-break-inside:avoid}thead{display:table-header-group}tr,img{page-break-inside:avoid}img{max-width:100% !important}@page{margin:0.5cm}p,h2,h3{orphans:3;widows:3}h1,h2,h3,h4,h5,h6{page-break-after:avoid}}</style>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js" integrity="sha512-D9gUyxqja7hBtkWpPWGt9wfbfaMGVt9gnyCvYa+jojwwPHLCzUm5i8rpk7vD7wNee9bA35eYIjobYPaQuKS1MQ==" crossorigin></script>
+<script>window.addEventListener('DOMContentLoaded', () => {
+hljs.configure({languages: ['bash', 'css', 'diff', 'graphql', 'ini', 'javascript', 'json', 'plaintext', 'python', 'python-repl', 'rust', 'shell', 'sql', 'typescript', 'xml', 'yaml']});
+hljs.highlightAll();
+/* Collapse source docstrings */
+setTimeout(() => {
+[...document.querySelectorAll('.hljs.language-python > .hljs-string')]
+.filter(el => el.innerHTML.length > 200 && ['"""', "'''"].includes(el.innerHTML.substring(0, 3)))
+.forEach(el => {
+let d = document.createElement('details');
+d.classList.add('hljs-string');
+d.innerHTML = '<summary>"""</summary>' + el.innerHTML.substring(3);
+el.replaceWith(d);
+});
+}, 100);
+})</script>
+</head>
+<body>
+<main>
+<article id="content">
+<header>
+<h1 class="title">Module <code>SimSerpent.control.path.curve</code></h1>
+</header>
+<section id="section-intro">
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+</section>
+<section>
+<h2 class="section-title" id="header-classes">Classes</h2>
+<dl>
+<dt id="SimSerpent.control.path.curve.Arc"><code class="flex name class">
+<span>class <span class="ident">Arc</span></span>
+<span>(</span><span>center: list[float],<br>radius: float,<br>start_angle: float,<br>end_angle: float,<br>dir: <a title="SimSerpent.control.path.curve.Curvature" href="#SimSerpent.control.path.curve.Curvature">Curvature</a>)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Arc(CurveElement):
+    &#34;&#34;&#34;A circle arc.&#34;&#34;&#34;
+    def __init__(
+        self,
+        center: list[float],
+        radius: float,
+        start_angle: float,
+        end_angle: float,
+        dir: Curvature,
+    ):
+        &#34;&#34;&#34;
+        Args:
+            center (list[float]): center point. [x, y].
+            radius (float): radius.
+            start_angle (float): clockwise angle from positive x-axis where arc starts.
+            end_angle (float): clockwise angle from positive x-axis where arc ends.
+            dir (Curvature): direction of arc. Must be CW or CCW.
+        &#34;&#34;&#34;
+        assert radius &gt; 0
+        assert dir in (Curvature.CCW, Curvature.CW)
+        assert 0 &lt;= start_angle &lt; (2 * math.pi)
+        assert 0 &lt;= end_angle &lt; (2 * math.pi)
+
+        self.center = center
+        self.radius = radius
+        self.start_angle = start_angle
+        self.end_angle = end_angle
+        self.dir = dir
+        self._signed_angle_diff = self.dir.value * self._angle_along(self.end_angle)
+        self._length = abs(self._signed_angle_diff) * self.radius
+
+    def length(self) -&gt; float:
+        return self._length
+
+    def point_at(self, s: float) -&gt; list[float]:
+        assert 0 &lt;= s &lt;= self._length, &#34;s out of bounds&#34;
+        theta = self.start_angle + self.dir.value * s / self.radius
+        return [
+            self.center[0] + self.radius * math.cos(theta),
+            self.center[1] + self.radius * math.sin(theta),
+        ]
+
+    def tangent_at(self, s: float) -&gt; list[float]:
+        assert 0 &lt;= s &lt;= self._length, &#34;s out of bounds&#34;
+        theta = (
+            self.start_angle
+            + self.dir.value * abs(self.start_angle - self.end_angle) * s / self._length
+        )
+        return [-self.dir * math.sin(theta), self.dir * math.cos(theta)]
+
+    def get_render_points(self, interval: float) -&gt; list[list[float]]:
+        n_points = math.ceil(self._length / interval) + 1
+        points = []
+        for i in range(n_points):
+            if i == n_points - 1:
+                # Avoid floating point error
+                points.append(self.point_at(self._length))
+            else:
+                points.append(self.point_at(i * self._length / n_points))
+        return points
+
+    def points_at_dist_from(self, point: list[float], dist: float) -&gt; tuple[list[list[float]], list[float]]:
+        # This is roughly equivalent to a circle-circle intersection.
+        cx, cy = self.center
+        x, y = point
+        r = self.radius
+        d = math.hypot(cx - x, cy - y)
+        # Triangle inequality to confirm validity
+        if d &gt; r + dist or d + dist &lt; r or d + r &lt; dist:
+            return [], []
+        cos_alpha = (r**2 + d**2 - dist**2) / (2 * r * d)
+        # Ignore floating point error from division. We already checked that triangle is valid.
+        cos_alpha = min(max(-1, cos_alpha), 1)
+        # Cosine rule
+        alpha = math.acos(cos_alpha)  # range [0, pi]
+        theta = math.atan2(y - cy, x - cx) % (2 * math.pi)
+        cand1 = (theta - alpha) % (2 * math.pi)
+        cand2 = (theta + alpha) % (2 * math.pi)
+
+        # Check if candidates are on arc and find respective distances along arc
+        points = []
+        dists_along = []
+        if self._angle_within(cand1):
+            dist_along = self._angle_along(cand1) * r
+            points.append(self.point_at(dist_along))
+            dists_along.append(dist_along)
+        if self._angle_within(cand2):
+            dist_along = self._angle_along(cand2) * r
+            points.append(self.point_at(dist_along))
+            dists_along.append(dist_along)
+        return points, dists_along
+
+    def _angle_within(self, angle: float) -&gt; bool:
+        &#34;&#34;&#34;Check if an angle falls between arc&#39;s start and end angle.
+
+        Args:
+            angle (float): Angle to check.
+
+        Returns:
+            bool: Result.
+        &#34;&#34;&#34;
+        assert 0 &lt;= angle &lt;= 2 * math.pi
+        if self.dir == Curvature.CCW:
+            if self.start_angle &lt;= self.end_angle:
+                return self.start_angle &lt;= angle &lt;= self.end_angle
+            else:
+                return self.start_angle &lt;= angle or angle &lt;= self.end_angle
+        else:
+            if self.start_angle &gt;= self.end_angle:
+                return self.start_angle &gt;= angle &gt;= self.end_angle
+            else:
+                return self.start_angle &gt;= angle or angle &gt;= self.end_angle
+
+    def _angle_along(self, angle: float) -&gt; float:
+        &#34;&#34;&#34;Return angle between arc&#39;s start angle and argument, in arc&#39;s positive direction.
+
+        Args:
+            angle (float): Argument angle.
+
+        Returns:
+            float: Resulting angle.
+        &#34;&#34;&#34;
+        assert 0 &lt;= angle &lt;= 2 * math.pi
+        if self.dir == Curvature.CCW:
+            if self.start_angle &lt; angle:
+                return angle - self.start_angle
+            else:
+                return 2 * math.pi + angle - self.start_angle
+        else:
+            if self.start_angle &lt; angle:
+                return 2 * math.pi + self.start_angle - angle
+            else:
+                return self.start_angle - angle
+
+    def closest_point(self, point: list[float]) -&gt; tuple[float, float]:
+        angle0 = math.atan2(
+            self.center[1] - point[1],
+            self.center[0] - point[0],
+        ) % (2 * math.pi)
+        angle1 = (angle0 + math.pi) % (2 * math.pi)
+        if self._angle_within(angle0):
+            s = self._angle_along(angle0) * self.radius
+            p = self.point_at(s)
+            d = math.hypot(p[0] - point[0], p[1] - point[1])
+            return s, d
+        elif self._angle_within(angle1):
+            s = self._angle_along(angle1) * self.radius
+            p = self.point_at(s)
+            d = math.hypot(p[0] - point[0], p[1] - point[1])
+            return s, d
+        else:
+            p0 = self.point_at(0)
+            d0 = math.hypot(p0[0] - point[0], p0[1] - point[1])
+            p1 = self.point_at(self._length)
+            d1 = math.hypot(p1[0] - point[0], p1[1] - point[1])
+            if d0 &lt;= d1:
+                return 0, d0
+            else:
+                return self._length, d1</code></pre>
+</details>
+<div class="desc"><p>A circle arc.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>center</code></strong> :&ensp;<code>list[float]</code></dt>
+<dd>center point. [x, y].</dd>
+<dt><strong><code>radius</code></strong> :&ensp;<code>float</code></dt>
+<dd>radius.</dd>
+<dt><strong><code>start_angle</code></strong> :&ensp;<code>float</code></dt>
+<dd>clockwise angle from positive x-axis where arc starts.</dd>
+<dt><strong><code>end_angle</code></strong> :&ensp;<code>float</code></dt>
+<dd>clockwise angle from positive x-axis where arc ends.</dd>
+<dt><strong><code>dir</code></strong> :&ensp;<code><a title="SimSerpent.control.path.curve.Curvature" href="#SimSerpent.control.path.curve.Curvature">Curvature</a></code></dt>
+<dd>direction of arc. Must be CW or CCW.</dd>
+</dl></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Inherited members</h3>
+<ul class="hlist">
+<li><code><b><a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a></b></code>:
+<ul class="hlist">
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.closest_point" href="#SimSerpent.control.path.curve.CurveElement.closest_point">closest_point</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.get_render_points" href="#SimSerpent.control.path.curve.CurveElement.get_render_points">get_render_points</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.length" href="#SimSerpent.control.path.curve.CurveElement.length">length</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.normal_at" href="#SimSerpent.control.path.curve.CurveElement.normal_at">normal_at</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.point_at" href="#SimSerpent.control.path.curve.CurveElement.point_at">point_at</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.points_at_dist_from" href="#SimSerpent.control.path.curve.CurveElement.points_at_dist_from">points_at_dist_from</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.tangent_at" href="#SimSerpent.control.path.curve.CurveElement.tangent_at">tangent_at</a></code></li>
+</ul>
+</li>
+</ul>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curvature"><code class="flex name class">
+<span>class <span class="ident">Curvature</span></span>
+<span>(</span><span>*args, **kwds)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Curvature(Enum):
+    &#34;&#34;&#34;Represents curvature of arc (CCW or CW) or line (S)&#34;&#34;&#34;
+
+    CCW = 1  # Counter-ClockWise
+    CW = -1  # ClockWise
+    S = 0  # Straight</code></pre>
+</details>
+<div class="desc"><p>Represents curvature of arc (CCW or CW) or line (S)</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>enum.Enum</li>
+</ul>
+<h3>Class variables</h3>
+<dl>
+<dt id="SimSerpent.control.path.curve.Curvature.CCW"><code class="name">var <span class="ident">CCW</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curvature.CW"><code class="name">var <span class="ident">CW</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curvature.S"><code class="name">var <span class="ident">S</span></code></dt>
+<dd>
+<div class="desc"></div>
+</dd>
+</dl>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve"><code class="flex name class">
+<span>class <span class="ident">Curve</span></span>
+<span>(</span><span>elements: list[<a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a>] = [])</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Curve:
+    &#34;&#34;&#34;A general 2d curve, built from CurveElements&#34;&#34;&#34;
+
+    def __init__(self, elements: list[CurveElement] = []):
+        &#34;&#34;&#34;
+        Args:
+            elements (list[CurveElement]): Curve elements.
+        &#34;&#34;&#34;
+        self.elements = elements
+        self._length = sum(el.length() for el in elements)
+
+    def __add__(self, other: Union[&#34;Curve&#34;, CurveElement]):
+        if isinstance(other, Curve):
+            new = Curve(self.elements + other.elements)
+            return new
+        elif isinstance(other, CurveElement):
+            new = Curve(self.elements + [other])
+            return new
+        else:
+            return NotImplemented
+
+    def __radd__(self, other: CurveElement):
+        if isinstance(other, CurveElement):
+            new = Curve([other] + self.elements)
+            return new
+        else:
+            return NotImplemented
+
+    def __iadd__(self, other: &#34;Curve&#34;):
+        if isinstance(other, Curve):
+            self.concatenate(other)
+            return self
+        else:
+            return NotImplemented
+
+    def concatenate(self, other: &#34;Curve&#34;):
+        &#34;&#34;&#34;
+        Concatenates another curve to this curve.
+
+        Args:
+            other (Curve): The curve to concatenate.
+        &#34;&#34;&#34;
+        self.elements += other.elements
+        self._length += other.length()
+
+    def append(self, element: CurveElement):
+        &#34;&#34;&#34;
+        Appends a curve element to the end of the curve.
+
+        Args:
+            element (CurveElement): The element to append.
+        &#34;&#34;&#34;
+        self.elements.append(element)
+        self._length += element.length()
+
+    def prepend(self, element: CurveElement):
+        &#34;&#34;&#34;
+        Prepends a curve element to the beginning of the curve.
+
+        Args:
+            element (CurveElement): The element to prepend.
+        &#34;&#34;&#34;
+        self.elements.insert(0, element)
+        self._length += element.length()
+
+    def length(self) -&gt; float:
+        &#34;&#34;&#34;Return the total length of the curve.
+
+        Returns:
+            float: The length.
+        &#34;&#34;&#34;
+        return self._length
+
+    def element_at(self, s: float) -&gt; tuple[CurveElement, float]:
+        &#34;&#34;&#34;Return the curve element at distance s along the curve and the local distance along that element.
+
+        Args:
+            s (float): The distance along the curve.
+
+        Returns:
+            tuple: A tuple of the element and local distance.
+                CurveElement: The found element.
+                float: The corresponding local distance.
+        &#34;&#34;&#34;
+        assert 0 &lt;= s &lt;= self._length, &#34;s out of bounds&#34;
+        accumulated = 0
+        for i, element in enumerate(self.elements):
+            elem_length = element.length()
+            if accumulated + elem_length &gt;= s:
+                return element, s - accumulated
+            accumulated += elem_length
+
+    def point_at(self, s: float) -&gt; list[float]:
+        &#34;&#34;&#34;Return the (x, y) point at distance s along the curve.
+
+        Args:
+            s (float): Distance along the curve.
+
+        Returns:
+            list[float]: The point [x, y].
+        &#34;&#34;&#34;
+        element, s_local = self.element_at(s)
+        return element.point_at(s_local)
+
+    def tangent_at(self, s: float) -&gt; list[float]:
+        &#34;&#34;&#34;Return unit tangent in positive direction at distance s along the curve.
+
+        Args:
+            s (float): Distance along curve.
+
+        Returns:
+            list[float]: Unit normal pointing right. [x, y].
+        &#34;&#34;&#34;
+        element, s_local = self.element_at(s)
+        return element.tangent_at(s_local)
+
+    def normal_at(self, s: float) -&gt; list[float]:
+        &#34;&#34;&#34;Return unit normal pointing right at distance s along the curve.
+
+        Args:
+            s (float): Distance along curve.
+
+        Returns:
+            list[float]: Unit normal pointing right. [x, y].
+        &#34;&#34;&#34;
+        return (self.tangent_at(s)[1], -self.tangent_at(s)[0])
+
+    def get_render_points(self, interval: float) -&gt; list[list[float]]:
+        &#34;&#34;&#34;Return points suitable for rendering the curve. This results in only two points per line segment.
+
+        Args:
+            interval (float): Curve length between consecutive points in curved segments.
+
+        Returns:
+            list[list[float]]: List of points.
+        &#34;&#34;&#34;
+        points = [self.point_at(0)]
+        for element in self.elements:
+            points += element.get_render_points(interval)[1:]
+        return points
+
+    def equally_spaced_points(self, dist: float, n_points: int, start_dist: float) -&gt; list[list[float]]:
+        &#34;&#34;&#34;Return sequence of points equally spaced (Cartesian distance) along curve, in positive direction.
+
+        Args:
+            dist (float): Cartesian distance between consecutive points.
+            n_points (int): Number of returned points.
+            start_dist (float): Distance along curve to first point.
+
+        Returns:
+            list[list[float]]: Points.
+        &#34;&#34;&#34;
+        # Keep track of segment where previous point was found
+        current_element, dist_on_current = self.element_at(start_dist)
+        search_element_index = self.elements.index(current_element)
+        # Keep track of which element we are searching on
+        current_search_element = current_element
+        points = [self.point_at(start_dist)]
+        for i in range(1, n_points):
+            # Iterate through curve elements until we find next point
+            while True:
+                if search_element_index &gt;= len(self.elements):
+                    raise ValueError(f&#34;Cannot fit {n_points} points with distance {dist} on curve.&#34;)
+                current_search_element = self.elements[search_element_index]
+                ps, dists_along = current_search_element.points_at_dist_from(points[-1], dist)
+                # No candidate points on current_search_element. Continue to next one.
+                if len(ps) == 0:
+                    search_element_index += 1
+                    dist_on_current = 0
+                    continue
+                # One candidate point
+                elif len(ps) == 1:
+                    # If this is behind us, continue searching. Otherwise, save point
+                    if dists_along[0] &lt; dist_on_current:
+                        search_element_index += 1
+                        dist_on_current = 0
+                        continue
+                    else:
+                        dist_on_current = dists_along[0]
+                        points.append(ps[0])
+                        current_element = current_search_element
+                        break
+                # Two candidate points
+                elif len(ps) == 2:
+                    # Save first point that is not behind us. If both are behind, keep searching
+                    if dists_along[0] &lt; dists_along[1]:
+                        # if current_element is current_search_element:
+                        if dists_along[0] &gt;= dist_on_current:
+                            dist_on_current = dists_along[0]
+                            points.append(ps[0])
+                            current_element = current_search_element
+                            break
+                        elif dists_along[1] &gt;= dist_on_current:
+                            dist_on_current = dists_along[1]
+                            points.append(ps[1])
+                            current_element = current_search_element
+                            break
+                        else:
+                            search_element_index += 1
+                            dist_on_current = 0
+                            continue
+                    else:
+                        # if current_element is current_search_element:
+                        if dists_along[1] &gt;= dist_on_current:
+                            dist_on_current = dists_along[1]
+                            points.append(ps[1])
+                            current_element = current_search_element
+                            break
+                        elif dists_along[0] &gt;= dist_on_current:
+                            dist_on_current = dists_along[0]
+                            points.append(ps[0])
+                            current_element = current_search_element
+                            break
+                        else:
+                            search_element_index += 1
+                            dist_on_current = 0
+                            continue
+                else:
+                    raise RuntimeError
+        return points
+
+    def closest_point(self, point: list[float]) -&gt; tuple[float, float]:
+        record_dist = math.inf
+        s_to_record = 0
+        search_dist_along = 0
+        for element in self.elements:
+            s, d = element.closest_point(point)
+            if d &lt; record_dist:
+                record_dist = d
+                s_to_record = search_dist_along + s
+            search_dist_along += element.length()
+        return s_to_record, record_dist</code></pre>
+</details>
+<div class="desc"><p>A general 2d curve, built from CurveElements</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>elements</code></strong> :&ensp;<code>list[<a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a>]</code></dt>
+<dd>Curve elements.</dd>
+</dl></div>
+<h3>Methods</h3>
+<dl>
+<dt id="SimSerpent.control.path.curve.Curve.append"><code class="name flex">
+<span>def <span class="ident">append</span></span>(<span>self,<br>element: <a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a>)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def append(self, element: CurveElement):
+    &#34;&#34;&#34;
+    Appends a curve element to the end of the curve.
+
+    Args:
+        element (CurveElement): The element to append.
+    &#34;&#34;&#34;
+    self.elements.append(element)
+    self._length += element.length()</code></pre>
+</details>
+<div class="desc"><p>Appends a curve element to the end of the curve.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>element</code></strong> :&ensp;<code><a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a></code></dt>
+<dd>The element to append.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.closest_point"><code class="name flex">
+<span>def <span class="ident">closest_point</span></span>(<span>self, point: list[float]) ‑> tuple[float, float]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def closest_point(self, point: list[float]) -&gt; tuple[float, float]:
+    record_dist = math.inf
+    s_to_record = 0
+    search_dist_along = 0
+    for element in self.elements:
+        s, d = element.closest_point(point)
+        if d &lt; record_dist:
+            record_dist = d
+            s_to_record = search_dist_along + s
+        search_dist_along += element.length()
+    return s_to_record, record_dist</code></pre>
+</details>
+<div class="desc"></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.concatenate"><code class="name flex">
+<span>def <span class="ident">concatenate</span></span>(<span>self,<br>other: <a title="SimSerpent.control.path.curve.Curve" href="#SimSerpent.control.path.curve.Curve">Curve</a>)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def concatenate(self, other: &#34;Curve&#34;):
+    &#34;&#34;&#34;
+    Concatenates another curve to this curve.
+
+    Args:
+        other (Curve): The curve to concatenate.
+    &#34;&#34;&#34;
+    self.elements += other.elements
+    self._length += other.length()</code></pre>
+</details>
+<div class="desc"><p>Concatenates another curve to this curve.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>other</code></strong> :&ensp;<code><a title="SimSerpent.control.path.curve.Curve" href="#SimSerpent.control.path.curve.Curve">Curve</a></code></dt>
+<dd>The curve to concatenate.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.element_at"><code class="name flex">
+<span>def <span class="ident">element_at</span></span>(<span>self, s: float) ‑> tuple[<a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a>, float]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def element_at(self, s: float) -&gt; tuple[CurveElement, float]:
+    &#34;&#34;&#34;Return the curve element at distance s along the curve and the local distance along that element.
+
+    Args:
+        s (float): The distance along the curve.
+
+    Returns:
+        tuple: A tuple of the element and local distance.
+            CurveElement: The found element.
+            float: The corresponding local distance.
+    &#34;&#34;&#34;
+    assert 0 &lt;= s &lt;= self._length, &#34;s out of bounds&#34;
+    accumulated = 0
+    for i, element in enumerate(self.elements):
+        elem_length = element.length()
+        if accumulated + elem_length &gt;= s:
+            return element, s - accumulated
+        accumulated += elem_length</code></pre>
+</details>
+<div class="desc"><p>Return the curve element at distance s along the curve and the local distance along that element.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>s</code></strong> :&ensp;<code>float</code></dt>
+<dd>The distance along the curve.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>tuple</code></dt>
+<dd>A tuple of the element and local distance.
+CurveElement: The found element.
+float: The corresponding local distance.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.equally_spaced_points"><code class="name flex">
+<span>def <span class="ident">equally_spaced_points</span></span>(<span>self, dist: float, n_points: int, start_dist: float) ‑> list[list[float]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def equally_spaced_points(self, dist: float, n_points: int, start_dist: float) -&gt; list[list[float]]:
+    &#34;&#34;&#34;Return sequence of points equally spaced (Cartesian distance) along curve, in positive direction.
+
+    Args:
+        dist (float): Cartesian distance between consecutive points.
+        n_points (int): Number of returned points.
+        start_dist (float): Distance along curve to first point.
+
+    Returns:
+        list[list[float]]: Points.
+    &#34;&#34;&#34;
+    # Keep track of segment where previous point was found
+    current_element, dist_on_current = self.element_at(start_dist)
+    search_element_index = self.elements.index(current_element)
+    # Keep track of which element we are searching on
+    current_search_element = current_element
+    points = [self.point_at(start_dist)]
+    for i in range(1, n_points):
+        # Iterate through curve elements until we find next point
+        while True:
+            if search_element_index &gt;= len(self.elements):
+                raise ValueError(f&#34;Cannot fit {n_points} points with distance {dist} on curve.&#34;)
+            current_search_element = self.elements[search_element_index]
+            ps, dists_along = current_search_element.points_at_dist_from(points[-1], dist)
+            # No candidate points on current_search_element. Continue to next one.
+            if len(ps) == 0:
+                search_element_index += 1
+                dist_on_current = 0
+                continue
+            # One candidate point
+            elif len(ps) == 1:
+                # If this is behind us, continue searching. Otherwise, save point
+                if dists_along[0] &lt; dist_on_current:
+                    search_element_index += 1
+                    dist_on_current = 0
+                    continue
+                else:
+                    dist_on_current = dists_along[0]
+                    points.append(ps[0])
+                    current_element = current_search_element
+                    break
+            # Two candidate points
+            elif len(ps) == 2:
+                # Save first point that is not behind us. If both are behind, keep searching
+                if dists_along[0] &lt; dists_along[1]:
+                    # if current_element is current_search_element:
+                    if dists_along[0] &gt;= dist_on_current:
+                        dist_on_current = dists_along[0]
+                        points.append(ps[0])
+                        current_element = current_search_element
+                        break
+                    elif dists_along[1] &gt;= dist_on_current:
+                        dist_on_current = dists_along[1]
+                        points.append(ps[1])
+                        current_element = current_search_element
+                        break
+                    else:
+                        search_element_index += 1
+                        dist_on_current = 0
+                        continue
+                else:
+                    # if current_element is current_search_element:
+                    if dists_along[1] &gt;= dist_on_current:
+                        dist_on_current = dists_along[1]
+                        points.append(ps[1])
+                        current_element = current_search_element
+                        break
+                    elif dists_along[0] &gt;= dist_on_current:
+                        dist_on_current = dists_along[0]
+                        points.append(ps[0])
+                        current_element = current_search_element
+                        break
+                    else:
+                        search_element_index += 1
+                        dist_on_current = 0
+                        continue
+            else:
+                raise RuntimeError
+    return points</code></pre>
+</details>
+<div class="desc"><p>Return sequence of points equally spaced (Cartesian distance) along curve, in positive direction.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>dist</code></strong> :&ensp;<code>float</code></dt>
+<dd>Cartesian distance between consecutive points.</dd>
+<dt><strong><code>n_points</code></strong> :&ensp;<code>int</code></dt>
+<dd>Number of returned points.</dd>
+<dt><strong><code>start_dist</code></strong> :&ensp;<code>float</code></dt>
+<dd>Distance along curve to first point.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>list[list[float]]</code></dt>
+<dd>Points.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.get_render_points"><code class="name flex">
+<span>def <span class="ident">get_render_points</span></span>(<span>self, interval: float) ‑> list[list[float]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def get_render_points(self, interval: float) -&gt; list[list[float]]:
+    &#34;&#34;&#34;Return points suitable for rendering the curve. This results in only two points per line segment.
+
+    Args:
+        interval (float): Curve length between consecutive points in curved segments.
+
+    Returns:
+        list[list[float]]: List of points.
+    &#34;&#34;&#34;
+    points = [self.point_at(0)]
+    for element in self.elements:
+        points += element.get_render_points(interval)[1:]
+    return points</code></pre>
+</details>
+<div class="desc"><p>Return points suitable for rendering the curve. This results in only two points per line segment.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>interval</code></strong> :&ensp;<code>float</code></dt>
+<dd>Curve length between consecutive points in curved segments.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>list[list[float]]</code></dt>
+<dd>List of points.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.length"><code class="name flex">
+<span>def <span class="ident">length</span></span>(<span>self) ‑> float</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def length(self) -&gt; float:
+    &#34;&#34;&#34;Return the total length of the curve.
+
+    Returns:
+        float: The length.
+    &#34;&#34;&#34;
+    return self._length</code></pre>
+</details>
+<div class="desc"><p>Return the total length of the curve.</p>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>float</code></dt>
+<dd>The length.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.normal_at"><code class="name flex">
+<span>def <span class="ident">normal_at</span></span>(<span>self, s: float) ‑> list[float]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def normal_at(self, s: float) -&gt; list[float]:
+    &#34;&#34;&#34;Return unit normal pointing right at distance s along the curve.
+
+    Args:
+        s (float): Distance along curve.
+
+    Returns:
+        list[float]: Unit normal pointing right. [x, y].
+    &#34;&#34;&#34;
+    return (self.tangent_at(s)[1], -self.tangent_at(s)[0])</code></pre>
+</details>
+<div class="desc"><p>Return unit normal pointing right at distance s along the curve.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>s</code></strong> :&ensp;<code>float</code></dt>
+<dd>Distance along curve.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>list[float]</code></dt>
+<dd>Unit normal pointing right. [x, y].</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.point_at"><code class="name flex">
+<span>def <span class="ident">point_at</span></span>(<span>self, s: float) ‑> list[float]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def point_at(self, s: float) -&gt; list[float]:
+    &#34;&#34;&#34;Return the (x, y) point at distance s along the curve.
+
+    Args:
+        s (float): Distance along the curve.
+
+    Returns:
+        list[float]: The point [x, y].
+    &#34;&#34;&#34;
+    element, s_local = self.element_at(s)
+    return element.point_at(s_local)</code></pre>
+</details>
+<div class="desc"><p>Return the (x, y) point at distance s along the curve.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>s</code></strong> :&ensp;<code>float</code></dt>
+<dd>Distance along the curve.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>list[float]</code></dt>
+<dd>The point [x, y].</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.prepend"><code class="name flex">
+<span>def <span class="ident">prepend</span></span>(<span>self,<br>element: <a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a>)</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def prepend(self, element: CurveElement):
+    &#34;&#34;&#34;
+    Prepends a curve element to the beginning of the curve.
+
+    Args:
+        element (CurveElement): The element to prepend.
+    &#34;&#34;&#34;
+    self.elements.insert(0, element)
+    self._length += element.length()</code></pre>
+</details>
+<div class="desc"><p>Prepends a curve element to the beginning of the curve.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>element</code></strong> :&ensp;<code><a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a></code></dt>
+<dd>The element to prepend.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.Curve.tangent_at"><code class="name flex">
+<span>def <span class="ident">tangent_at</span></span>(<span>self, s: float) ‑> list[float]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def tangent_at(self, s: float) -&gt; list[float]:
+    &#34;&#34;&#34;Return unit tangent in positive direction at distance s along the curve.
+
+    Args:
+        s (float): Distance along curve.
+
+    Returns:
+        list[float]: Unit normal pointing right. [x, y].
+    &#34;&#34;&#34;
+    element, s_local = self.element_at(s)
+    return element.tangent_at(s_local)</code></pre>
+</details>
+<div class="desc"><p>Return unit tangent in positive direction at distance s along the curve.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>s</code></strong> :&ensp;<code>float</code></dt>
+<dd>Distance along curve.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>list[float]</code></dt>
+<dd>Unit normal pointing right. [x, y].</dd>
+</dl></div>
+</dd>
+</dl>
+</dd>
+<dt id="SimSerpent.control.path.curve.CurveElement"><code class="flex name class">
+<span>class <span class="ident">CurveElement</span></span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class CurveElement(ABC):
+    &#34;&#34;&#34;Abstract class for general curve element.&#34;&#34;&#34;
+
+    @abstractmethod
+    def length(self) -&gt; float:
+        &#34;&#34;&#34;
+        Return the length of the curve element.
+
+        Returns:
+            float: The length.
+        &#34;&#34;&#34;
+        pass
+
+    @abstractmethod
+    def point_at(self, s: float) -&gt; list[float]:
+        &#34;&#34;&#34;Return the (x, y) point at distance s along the curve element.
+
+        Args:
+            s (float): Distance along element.
+
+        Returns:
+            list[float]: The point [x, y].
+        &#34;&#34;&#34;
+        pass
+
+    @abstractmethod
+    def tangent_at(self, s: float) -&gt; list[float]:
+        &#34;&#34;&#34;Return the unit tangent in the positive direction at distance s along the curve element.
+
+        Args:
+            s (float): Distance along element.
+
+        Returns:
+            list[float]: The unit tangent [x, y].
+        &#34;&#34;&#34;
+        pass
+
+    def normal_at(self, s: float) -&gt; list[float]:
+        &#34;&#34;&#34;Return the unit normal pointing right at distance s along the curve element.
+
+        Args:
+            s (float): Distance along element.
+
+        Returns:
+            list[float]: The unit normal pointing right [x, y].
+        &#34;&#34;&#34;
+        return [self.tangent_at(s)[1], -self.tangent_at(s)[0]]
+
+    @abstractmethod
+    def get_render_points(self, interval: float) -&gt; list[list[float]]:
+        &#34;&#34;&#34;Return points suitable for rendering the element.
+
+        Args:
+            interval (float): Curve length between consecutive points in curved segments.
+
+        Returns:
+            list[list[float]]: The list of points.
+        &#34;&#34;&#34;
+        pass
+
+    @abstractmethod
+    def points_at_dist_from(
+        self, point: list[float], dist: float
+    ) -&gt; tuple[list[list[float]], list[float]]:
+        &#34;&#34;&#34;Return all points on the element that are at distance dist from the given point.
+
+        Args:
+            point (list[float]): The point to measure from.
+            dist (float): The distance.
+
+        Returns:
+            tuple: A tuple of resulting points and distances.
+                list[list[float]]: The resulting points.
+                list[float]: The respective distances along the curve element.
+        &#34;&#34;&#34;
+        pass
+
+    @abstractmethod
+    def closest_point(self, point: list[float]) -&gt; tuple[float, float]:
+        &#34;&#34;&#34;Finds the closest point on the curve element to the given point.
+
+        Args:
+            point (list[float]): The point [x, y].
+
+        Returns:
+            tuple: A tuple of (distance along path, distance to point).
+                float: Distance along the path.
+                float: Distance to the point.
+        &#34;&#34;&#34;
+        pass</code></pre>
+</details>
+<div class="desc"><p>Abstract class for general curve element.</p></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li>abc.ABC</li>
+</ul>
+<h3>Subclasses</h3>
+<ul class="hlist">
+<li><a title="SimSerpent.control.path.curve.Arc" href="#SimSerpent.control.path.curve.Arc">Arc</a></li>
+<li><a title="SimSerpent.control.path.curve.Line" href="#SimSerpent.control.path.curve.Line">Line</a></li>
+</ul>
+<h3>Methods</h3>
+<dl>
+<dt id="SimSerpent.control.path.curve.CurveElement.closest_point"><code class="name flex">
+<span>def <span class="ident">closest_point</span></span>(<span>self, point: list[float]) ‑> tuple[float, float]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@abstractmethod
+def closest_point(self, point: list[float]) -&gt; tuple[float, float]:
+    &#34;&#34;&#34;Finds the closest point on the curve element to the given point.
+
+    Args:
+        point (list[float]): The point [x, y].
+
+    Returns:
+        tuple: A tuple of (distance along path, distance to point).
+            float: Distance along the path.
+            float: Distance to the point.
+    &#34;&#34;&#34;
+    pass</code></pre>
+</details>
+<div class="desc"><p>Finds the closest point on the curve element to the given point.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>point</code></strong> :&ensp;<code>list[float]</code></dt>
+<dd>The point [x, y].</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>tuple</code></dt>
+<dd>A tuple of (distance along path, distance to point).
+float: Distance along the path.
+float: Distance to the point.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.CurveElement.get_render_points"><code class="name flex">
+<span>def <span class="ident">get_render_points</span></span>(<span>self, interval: float) ‑> list[list[float]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@abstractmethod
+def get_render_points(self, interval: float) -&gt; list[list[float]]:
+    &#34;&#34;&#34;Return points suitable for rendering the element.
+
+    Args:
+        interval (float): Curve length between consecutive points in curved segments.
+
+    Returns:
+        list[list[float]]: The list of points.
+    &#34;&#34;&#34;
+    pass</code></pre>
+</details>
+<div class="desc"><p>Return points suitable for rendering the element.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>interval</code></strong> :&ensp;<code>float</code></dt>
+<dd>Curve length between consecutive points in curved segments.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>list[list[float]]</code></dt>
+<dd>The list of points.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.CurveElement.length"><code class="name flex">
+<span>def <span class="ident">length</span></span>(<span>self) ‑> float</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@abstractmethod
+def length(self) -&gt; float:
+    &#34;&#34;&#34;
+    Return the length of the curve element.
+
+    Returns:
+        float: The length.
+    &#34;&#34;&#34;
+    pass</code></pre>
+</details>
+<div class="desc"><p>Return the length of the curve element.</p>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>float</code></dt>
+<dd>The length.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.CurveElement.normal_at"><code class="name flex">
+<span>def <span class="ident">normal_at</span></span>(<span>self, s: float) ‑> list[float]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">def normal_at(self, s: float) -&gt; list[float]:
+    &#34;&#34;&#34;Return the unit normal pointing right at distance s along the curve element.
+
+    Args:
+        s (float): Distance along element.
+
+    Returns:
+        list[float]: The unit normal pointing right [x, y].
+    &#34;&#34;&#34;
+    return [self.tangent_at(s)[1], -self.tangent_at(s)[0]]</code></pre>
+</details>
+<div class="desc"><p>Return the unit normal pointing right at distance s along the curve element.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>s</code></strong> :&ensp;<code>float</code></dt>
+<dd>Distance along element.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>list[float]</code></dt>
+<dd>The unit normal pointing right [x, y].</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.CurveElement.point_at"><code class="name flex">
+<span>def <span class="ident">point_at</span></span>(<span>self, s: float) ‑> list[float]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@abstractmethod
+def point_at(self, s: float) -&gt; list[float]:
+    &#34;&#34;&#34;Return the (x, y) point at distance s along the curve element.
+
+    Args:
+        s (float): Distance along element.
+
+    Returns:
+        list[float]: The point [x, y].
+    &#34;&#34;&#34;
+    pass</code></pre>
+</details>
+<div class="desc"><p>Return the (x, y) point at distance s along the curve element.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>s</code></strong> :&ensp;<code>float</code></dt>
+<dd>Distance along element.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>list[float]</code></dt>
+<dd>The point [x, y].</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.CurveElement.points_at_dist_from"><code class="name flex">
+<span>def <span class="ident">points_at_dist_from</span></span>(<span>self, point: list[float], dist: float) ‑> tuple[list[list[float]], list[float]]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@abstractmethod
+def points_at_dist_from(
+    self, point: list[float], dist: float
+) -&gt; tuple[list[list[float]], list[float]]:
+    &#34;&#34;&#34;Return all points on the element that are at distance dist from the given point.
+
+    Args:
+        point (list[float]): The point to measure from.
+        dist (float): The distance.
+
+    Returns:
+        tuple: A tuple of resulting points and distances.
+            list[list[float]]: The resulting points.
+            list[float]: The respective distances along the curve element.
+    &#34;&#34;&#34;
+    pass</code></pre>
+</details>
+<div class="desc"><p>Return all points on the element that are at distance dist from the given point.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>point</code></strong> :&ensp;<code>list[float]</code></dt>
+<dd>The point to measure from.</dd>
+<dt><strong><code>dist</code></strong> :&ensp;<code>float</code></dt>
+<dd>The distance.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>tuple</code></dt>
+<dd>A tuple of resulting points and distances.
+list[list[float]]: The resulting points.
+list[float]: The respective distances along the curve element.</dd>
+</dl></div>
+</dd>
+<dt id="SimSerpent.control.path.curve.CurveElement.tangent_at"><code class="name flex">
+<span>def <span class="ident">tangent_at</span></span>(<span>self, s: float) ‑> list[float]</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">@abstractmethod
+def tangent_at(self, s: float) -&gt; list[float]:
+    &#34;&#34;&#34;Return the unit tangent in the positive direction at distance s along the curve element.
+
+    Args:
+        s (float): Distance along element.
+
+    Returns:
+        list[float]: The unit tangent [x, y].
+    &#34;&#34;&#34;
+    pass</code></pre>
+</details>
+<div class="desc"><p>Return the unit tangent in the positive direction at distance s along the curve element.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>s</code></strong> :&ensp;<code>float</code></dt>
+<dd>Distance along element.</dd>
+</dl>
+<h2 id="returns">Returns</h2>
+<dl>
+<dt><code>list[float]</code></dt>
+<dd>The unit tangent [x, y].</dd>
+</dl></div>
+</dd>
+</dl>
+</dd>
+<dt id="SimSerpent.control.path.curve.Line"><code class="flex name class">
+<span>class <span class="ident">Line</span></span>
+<span>(</span><span>start: list[float], end: list[float])</span>
+</code></dt>
+<dd>
+<details class="source">
+<summary>
+<span>Expand source code</span>
+</summary>
+<pre><code class="python">class Line(CurveElement):
+    &#34;&#34;&#34;A line segment.&#34;&#34;&#34;
+    def __init__(self, start: list[float], end: list[float]):
+        &#34;&#34;&#34;
+        Args:
+            start (list[float]): Start point of line. [x, y].
+            end (list[float]): End point of line. [x, y].
+        &#34;&#34;&#34;
+        self.start = start
+        self.end = end
+        dx = end[0] - start[0]
+        dy = end[1] - start[1]
+        self._length = math.hypot(dx, dy)
+        assert self._length &gt; 0, &#34;Line length must be positive&#34;
+        self._direction = (dx / self._length, dy / self._length)
+
+    def _project(self, point: list[float]) -&gt; tuple[float, float]:
+        &#34;&#34;&#34;Parameterize point in terms of shortest distance from line and distance along line to projection of point.
+
+        Args:
+            point (list[float]): Point to project.
+
+        Returns:
+            u (float): Shortest distance from point to line.
+            q (float): Distance along line to projection of point.
+        &#34;&#34;&#34;
+        nx, ny = self.normal_at(0)
+        x, y = point
+        x0, y0 = self.start
+        tx, ty = self.tangent_at(0)
+        # Transpose problem to avoid divide-by-0
+        if abs(tx) &gt; abs(ty):
+            u = (y - y0 - (x - x0) * ty / tx) / (ny - nx * ty / tx)
+            q = (x - x0 - u * nx) / tx
+        else:
+            u = (x - x0 - (y - y0) * tx / ty) / (nx - ny * tx / ty)
+            q = (y - y0 - u * ny) / ty
+        return u, q
+
+    def length(self) -&gt; float:
+        return self._length
+
+    def point_at(self, s: float) -&gt; list[float]:
+        assert 0 &lt;= s &lt;= self._length, &#34;s out of bounds&#34;
+        return [self.start[0] + self._direction[0] * s, self.start[1] + self._direction[1] * s]
+
+    def tangent_at(self, s: float) -&gt; list[float]:
+        assert 0 &lt;= s &lt;= self._length, &#34;s out of bounds&#34;
+        return self._direction
+
+    def get_render_points(self, interval: float) -&gt; list[list[float]]:
+        return [self.point_at(0), self.point_at(self._length)]
+
+    def points_at_dist_from(self, point: list[float], dist: float) -&gt; tuple[list[list[float]], list[float]]:
+        # This is roughly equivalent to circle-line intersection
+        u, q = self._project(point)
+        # Check if point is too far away from line
+        if abs(u) &gt; dist:
+            return [], []
+        # Find collision points and check if they are within line segment
+        w = math.sqrt(dist * dist - u * u)
+        points = []
+        dists_along = []
+        if 0 &lt;= q - w &lt;= self._length:
+            points.append(self.point_at(q - w))
+            dists_along.append(q - w)
+        if 0 &lt;= q + w &lt;= self._length:
+            points.append(self.point_at(q + w))
+            dists_along.append(q + w)
+        return points, dists_along
+
+    def closest_point(self, point: list[float]) -&gt; tuple[float, float]:
+        u, q = self._project(point)
+        if 0 &lt;= q &lt;= self._length:
+            return q, abs(u)
+        elif q &lt; 0:
+            return 0, math.hypot(self.start[0] - point[0], self.start[1] - point[1])
+        else:
+            return self._length, math.hypot(self.end[0] - point[0], self.end[1] - point[1])</code></pre>
+</details>
+<div class="desc"><p>A line segment.</p>
+<h2 id="args">Args</h2>
+<dl>
+<dt><strong><code>start</code></strong> :&ensp;<code>list[float]</code></dt>
+<dd>Start point of line. [x, y].</dd>
+<dt><strong><code>end</code></strong> :&ensp;<code>list[float]</code></dt>
+<dd>End point of line. [x, y].</dd>
+</dl></div>
+<h3>Ancestors</h3>
+<ul class="hlist">
+<li><a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a></li>
+<li>abc.ABC</li>
+</ul>
+<h3>Inherited members</h3>
+<ul class="hlist">
+<li><code><b><a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a></b></code>:
+<ul class="hlist">
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.closest_point" href="#SimSerpent.control.path.curve.CurveElement.closest_point">closest_point</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.get_render_points" href="#SimSerpent.control.path.curve.CurveElement.get_render_points">get_render_points</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.length" href="#SimSerpent.control.path.curve.CurveElement.length">length</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.normal_at" href="#SimSerpent.control.path.curve.CurveElement.normal_at">normal_at</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.point_at" href="#SimSerpent.control.path.curve.CurveElement.point_at">point_at</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.points_at_dist_from" href="#SimSerpent.control.path.curve.CurveElement.points_at_dist_from">points_at_dist_from</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.tangent_at" href="#SimSerpent.control.path.curve.CurveElement.tangent_at">tangent_at</a></code></li>
+</ul>
+</li>
+</ul>
+</dd>
+</dl>
+</section>
+</article>
+<nav id="sidebar">
+<div class="toc">
+<ul></ul>
+</div>
+<ul id="index">
+<li><h3>Super-module</h3>
+<ul>
+<li><code><a title="SimSerpent.control.path" href="index.html">SimSerpent.control.path</a></code></li>
+</ul>
+</li>
+<li><h3><a href="#header-classes">Classes</a></h3>
+<ul>
+<li>
+<h4><code><a title="SimSerpent.control.path.curve.Arc" href="#SimSerpent.control.path.curve.Arc">Arc</a></code></h4>
+</li>
+<li>
+<h4><code><a title="SimSerpent.control.path.curve.Curvature" href="#SimSerpent.control.path.curve.Curvature">Curvature</a></code></h4>
+<ul class="">
+<li><code><a title="SimSerpent.control.path.curve.Curvature.CCW" href="#SimSerpent.control.path.curve.Curvature.CCW">CCW</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curvature.CW" href="#SimSerpent.control.path.curve.Curvature.CW">CW</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curvature.S" href="#SimSerpent.control.path.curve.Curvature.S">S</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="SimSerpent.control.path.curve.Curve" href="#SimSerpent.control.path.curve.Curve">Curve</a></code></h4>
+<ul class="">
+<li><code><a title="SimSerpent.control.path.curve.Curve.append" href="#SimSerpent.control.path.curve.Curve.append">append</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.closest_point" href="#SimSerpent.control.path.curve.Curve.closest_point">closest_point</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.concatenate" href="#SimSerpent.control.path.curve.Curve.concatenate">concatenate</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.element_at" href="#SimSerpent.control.path.curve.Curve.element_at">element_at</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.equally_spaced_points" href="#SimSerpent.control.path.curve.Curve.equally_spaced_points">equally_spaced_points</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.get_render_points" href="#SimSerpent.control.path.curve.Curve.get_render_points">get_render_points</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.length" href="#SimSerpent.control.path.curve.Curve.length">length</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.normal_at" href="#SimSerpent.control.path.curve.Curve.normal_at">normal_at</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.point_at" href="#SimSerpent.control.path.curve.Curve.point_at">point_at</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.prepend" href="#SimSerpent.control.path.curve.Curve.prepend">prepend</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.Curve.tangent_at" href="#SimSerpent.control.path.curve.Curve.tangent_at">tangent_at</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="SimSerpent.control.path.curve.CurveElement" href="#SimSerpent.control.path.curve.CurveElement">CurveElement</a></code></h4>
+<ul class="two-column">
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.closest_point" href="#SimSerpent.control.path.curve.CurveElement.closest_point">closest_point</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.get_render_points" href="#SimSerpent.control.path.curve.CurveElement.get_render_points">get_render_points</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.length" href="#SimSerpent.control.path.curve.CurveElement.length">length</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.normal_at" href="#SimSerpent.control.path.curve.CurveElement.normal_at">normal_at</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.point_at" href="#SimSerpent.control.path.curve.CurveElement.point_at">point_at</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.points_at_dist_from" href="#SimSerpent.control.path.curve.CurveElement.points_at_dist_from">points_at_dist_from</a></code></li>
+<li><code><a title="SimSerpent.control.path.curve.CurveElement.tangent_at" href="#SimSerpent.control.path.curve.CurveElement.tangent_at">tangent_at</a></code></li>
+</ul>
+</li>
+<li>
+<h4><code><a title="SimSerpent.control.path.curve.Line" href="#SimSerpent.control.path.curve.Line">Line</a></code></h4>
+</li>
+</ul>
+</li>
+</ul>
+</nav>
+</main>
+<footer id="footer">
+<p>Generated by <a href="https://pdoc3.github.io/pdoc" title="pdoc: Python API documentation generator"><cite>pdoc</cite> 0.11.6</a>.</p>
+</footer>
+</body>
+</html>
